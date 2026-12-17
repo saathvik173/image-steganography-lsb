@@ -1,13 +1,12 @@
 
 from PIL import Image
-import sys
 
 
 def encode(image_path, message, output_path):
     image = Image.open(image_path).convert("RGB")
     pixels = list(image.getdata())
 
-    # Add a delimiter to identify the end of the message
+    # Add delimiter to identify the end of the message
     message += "#####"
 
     binary_message = ''.join(
@@ -68,29 +67,18 @@ def decode(image_path):
     print("No hidden message found.")
 
 
-if __name__ == "__main__":
+def image_info(image_path):
+    from PIL import Image
 
-    if len(sys.argv) < 3:
-        print("Usage:")
-        print("Encode: python steganography.py encode input.png \"Secret\" encoded.png")
-        print("Decode: python steganography.py decode encoded.png")
-        sys.exit()
+    image = Image.open(image_path)
 
-    operation = sys.argv[1]
+    width, height = image.size
+    capacity = (width * height * 3) // 8
 
-    if operation == "encode":
-        if len(sys.argv) != 5:
-            print("Invalid encode command.")
-            sys.exit(1)
-
-        encode(sys.argv[2], sys.argv[3], sys.argv[4])
-
-    elif operation == "decode":
-        if len(sys.argv) != 3:
-            print("Invalid decode command.")
-            sys.exit(1)
-
-        decode(sys.argv[2])
-
-    else:
-        print("Unknown operation.")
+    print("\n--- IMAGE INFORMATION ---")
+    print("File:", image_path)
+    print("Format:", image.format)
+    print("Dimensions:", width, "x", height)
+    print("Total pixels:", width * height)
+    print("Maximum message capacity:", capacity - 5, "bytes")
+    print("-------------------------")
